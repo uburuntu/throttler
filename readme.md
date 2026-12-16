@@ -1,6 +1,6 @@
 # Throttler
 
-[![Python](https://img.shields.io/badge/Python-3.8%20%7C%203.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg?longCache=true)]()
+[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue.svg?longCache=true)]()
 [![PyPI](https://img.shields.io/pypi/v/throttler.svg)](https://pypi.python.org/pypi/throttler)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/uburuntu/throttler/blob/master/LICENSE)
 
@@ -73,6 +73,7 @@ import asyncio
 
 from throttler import throttle
 
+
 # Limit to three calls per second
 @throttle(rate_limit=3, period=1.0)
 async def task():
@@ -95,6 +96,7 @@ Or
 import asyncio
 
 from throttler import throttle_simultaneous
+
 
 # Limit to five simultaneous calls
 @throttle_simultaneous(count=5)
@@ -120,7 +122,8 @@ async def many_tasks(count: int):
     coros = [task() for _ in range(count)]
     for coro in asyncio.as_completed(coros):
         _ = await coro
-        print(f'Timestamp: {time.time()}')
+        print(f"Timestamp: {time.time()}")
+
 
 asyncio.run(many_tasks(10))
 ```
@@ -148,7 +151,7 @@ from throttler import Throttler, ThrottlerSimultaneous
 
 
 class SomeAPI:
-    api_url = 'https://example.com'
+    api_url = "https://example.com"
 
     def __init__(self, throttler):
         self.throttler = throttler
@@ -163,16 +166,17 @@ class SomeAPI:
             coros = [self.request(session) for _ in range(count)]
             for coro in asyncio.as_completed(coros):
                 response = await coro
-                print(f'{int(time.time())} | Result: {response.status}')
+                print(f"{int(time.time())} | Result: {response.status}")
 
 
 async def run():
     # Throttler can be of any type
-    t = ThrottlerSimultaneous(count=5)        # Five simultaneous requests
+    t = ThrottlerSimultaneous(count=5)  # Five simultaneous requests
     t = Throttler(rate_limit=10, period=3.0)  # Ten requests in three seconds
 
     api = SomeAPI(t)
     await api.many_requests(100)
+
 
 asyncio.run(run())
 ```
@@ -203,7 +207,7 @@ et = ExecutionTimer(60, align_sleep=True)
 
 while True:
     with et:
-        print(time.asctime(), '|', time.time())
+        print(time.asctime(), "|", time.time())
 ```
 
 Or
@@ -212,9 +216,11 @@ import time
 
 from throttler import execution_timer
 
+
 @execution_timer(60, align_sleep=True)
 def f():
-    print(time.asctime(), '|', time.time())
+    print(time.asctime(), "|", time.time())
+
 
 while True:
     f()
@@ -237,7 +243,7 @@ import time
 
 from throttler import Timer
 
-timer = Timer('My Timer', verbose=True)
+timer = Timer("My Timer", verbose=True)
 
 for _ in range(3):
     with timer:
@@ -251,9 +257,11 @@ import time
 
 from throttler import timer
 
-@timer('My Timer', verbose=True)
+
+@timer("My Timer", verbose=True)
 def f():
     time.sleep(random.random())
+
 
 for _ in range(3):
     f()
